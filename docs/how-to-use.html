@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use: Pass the Mom Test</title>
+<!-- Source for docs/how-to-use.png (the README image). -->
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#15171C; --grey:#3D4250; --red:#C4161C; --blue:#1D4ED8; --line:#C9D7F2; --margin:#E56B70; --note:#FFF4C2; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { width:1200px; font-family:Inter, sans-serif; color:var(--ink); background:#FFFFFF; }
+  .page { position:relative; margin:16px; border:2px solid var(--ink); border-radius:22px; overflow:hidden; padding:40px 48px 34px 120px;
+    background:#fff repeating-linear-gradient(to bottom, transparent 0, transparent 35px, var(--line) 35px, var(--line) 36px); }
+  .page::before { content:""; position:absolute; top:0; bottom:0; left:86px; width:2px; background:var(--margin); }
+  .hand { font-family:Caveat, cursive; }
+  h1 { font-family:"Space Grotesk", sans-serif; font-weight:700; font-size:56px; line-height:1; }
+  h1 span { color:var(--red); }
+  .sub { margin-top:10px; font-size:21px; color:var(--grey); }
+  .steps { margin-top:30px; display:grid; grid-template-columns:1.08fr 1fr 1.08fr; gap:22px; align-items:stretch; }
+  .step { background:#fff; border:2px solid var(--ink); border-radius:18px; padding:20px 20px 22px; display:flex; flex-direction:column; }
+  .num { width:56px; height:56px; border:3px solid var(--red); border-radius:50%; color:var(--red); display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:700; transform:rotate(-6deg); margin-bottom:10px; }
+  .step h2 { font-family:"Space Grotesk", sans-serif; font-size:28px; line-height:1.05; margin-bottom:8px; }
+  .step p { font-size:18px; line-height:1.4; }
+  .path { margin-top:auto; padding-top:16px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:17px; }
+  .chip { background:var(--ink); color:#fff; border-radius:999px; padding:4px 10px; font-weight:600; font-size:14px; }
+  .bubble { margin-top:auto; background:var(--note); border-radius:14px 14px 4px 14px; padding:12px 14px; font-size:17px; line-height:1.35; transform:rotate(-1deg); box-shadow:0 2px 0 rgba(0,0,0,.12); }
+  .bubble b { font-family:Caveat, cursive; font-size:28px; color:var(--red); line-height:1; }
+  .or { margin:8px 0 0; font-size:24px; color:var(--blue); }
+  .thumb { margin-top:6px; transform:rotate(1.5deg); }
+  .thumb img { display:block; width:100%; max-height:330px; object-fit:cover; object-position:top; border-radius:12px; }
+  .rules { margin-top:26px; display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+  .rules div { border-top:3px solid var(--red); padding-top:10px; font-size:18px; line-height:1.35; }
+  .rules b { display:block; font-family:"Space Grotesk", sans-serif; font-size:22px; }
+  .credit { margin-top:22px; font-size:14px; color:#5A6070; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>How to <span>pass the Mom Test</span></h1>
+  <p class="sub">A free AI skill built on Rob Fitzpatrick’s <i>The Mom Test</i>. Check your interview questions before the call, and your notes after it.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="num hand">1</div>
+      <h2>Add the skill</h2>
+      <p>Download the skill folder from this repo, zip it and add it to Claude. Free to copy and use.</p>
+      <p style="margin-top:12px">Using Claude Code? Copy the folder into <span class="hand" style="font-size:24px;color:var(--blue)">~/.claude/skills/</span></p>
+      <div class="path"><span class="chip">Settings</span>→<span class="chip">Skills</span>→<span class="chip">Upload</span></div>
+    </div>
+    <div class="step">
+      <div class="num hand">2</div>
+      <h2>Say “Mom Test this”</h2>
+      <p>Then paste your interview questions, or your notes from a call.</p>
+      <div class="bubble" style="margin-top:16px"><b>“Mom Test this.”</b> Here’s my script for our invoicing app interviews: 1. Would you use an app that…</div>
+      <p class="or hand">…or paste your interview notes.</p>
+    </div>
+    <div class="step">
+      <div class="num hand">3</div>
+      <h2>Get your card</h2>
+      <div class="thumb"><img src="example-card.png" alt="Example Pass the Mom Test card"></div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div><b>Rule 1</b>Talk about their life, not your idea.</div>
+    <div><b>Rule 2</b>Ask about specific past actions, not hypothetical futures.</div>
+    <div><b>Rule 3</b>Listen more than you talk.</div>
+  </div>
+  <p class="credit">All credit to Rob Fitzpatrick · <i>The Mom Test</i> · momtestbook.com. The rules are summarised in our own words.</p>
+</div>
+<script>document.fonts.ready.then(()=>setTimeout(()=>document.documentElement.setAttribute('data-h',Math.ceil(document.documentElement.scrollHeight)),300));</script>
+</body>
+</html>

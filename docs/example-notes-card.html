@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example card: notes reader</title>
+<!--
+  The "Pass the Mom Test" card, in the Red pen style.
+  To fill it: replace the CARD object in the script at the bottom, nothing else.
+  mode "questions" = the question checker. mode "notes" = the notes reader.
+  Keep each text short, so the card stays quick to read on a phone.
+  Original design. Not based on the book's cover or branding.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#15171C; --grey:#3D4250; --red:#C4161C; --blue:#1D4ED8; --line:#C9D7F2; --margin:#E56B70; --note:#FFF4C2; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:transparent; font-family:Inter, system-ui, sans-serif; color:var(--ink); display:flex; justify-content:center; padding:16px; }
+  .card { width:100%; max-width:560px; position:relative; border:2px solid var(--ink); border-radius:18px; overflow:hidden; padding:28px 28px 26px 76px;
+    background:#fff repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--line) 31px, var(--line) 32px);
+    box-shadow:0 18px 40px rgba(20,22,40,.18); font-size:16px; line-height:1.45; }
+  .card::before { content:""; position:absolute; top:0; bottom:0; left:54px; width:2px; background:var(--margin); }
+  .hand { font-family:Caveat, cursive; }
+  h1 { font-family:"Space Grotesk", sans-serif; font-weight:700; font-size:34px; line-height:1.05; }
+  .for { margin-top:6px; color:var(--grey); }
+  .rules { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .rule { font-size:12.5px; font-weight:600; padding:3px 10px; border-radius:999px; border:1.5px solid var(--ink); background:#fff; }
+  .rule.on { background:var(--red); border-color:var(--red); color:#fff; }
+  .top { display:flex; align-items:center; gap:18px; margin-top:16px; }
+  .stamp { flex:none; width:104px; height:104px; border:4px solid var(--red); border-radius:50%; color:var(--red); transform:rotate(-8deg);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .stamp b { font-size:42px; line-height:.9; }
+  .stamp span { font-size:18px; line-height:1; }
+  .verdict { font-size:29px; line-height:1.1; color:var(--red); }
+  .items { margin-top:18px; display:flex; flex-direction:column; gap:14px; }
+  .before { color:var(--grey); }
+  .struck { text-decoration:line-through; text-decoration-color:var(--red); text-decoration-thickness:2px; }
+  .kept { text-decoration:underline; text-decoration-color:var(--blue); text-decoration-thickness:2px; text-underline-offset:3px; text-decoration-skip-ink:none; color:var(--ink); }
+  .tag { display:inline-block; margin-top:3px; font-size:12px; font-weight:600; color:#fff; background:var(--red); padding:1px 8px; border-radius:4px; }
+  .tag.signal { background:var(--blue); }
+  .after { margin-top:2px; font-size:25px; line-height:1.1; color:var(--blue); }
+  .extra { margin-top:14px; font-weight:600; }
+  .first { margin-top:18px; background:var(--note); border-radius:6px; padding:11px 15px; transform:rotate(-1deg); box-shadow:0 2px 0 rgba(0,0,0,.12); }
+  .first b { display:block; }
+  .first ol { margin:4px 0 0 18px; }
+  .closing { margin-top:24px; font-size:28px; line-height:1.1; }
+  .credit { margin-top:4px; font-size:12px; color:#5A6070; letter-spacing:.02em; }
+  @media (max-width:520px) { .card { padding-left:60px; } .card::before { left:40px; } h1 { font-size:28px; } .stamp { width:88px; height:88px; } .stamp b { font-size:34px; } .verdict { font-size:24px; } }
+</style>
+</head>
+<body>
+<article class="card" id="card">
+  <h1 id="title">Pass the Mom Test</h1>
+  <p class="for" id="for"></p>
+  <div class="rules" id="rules"></div>
+  <div class="top">
+    <div class="stamp hand"><b id="score"></b><span id="scoreLabel"></span></div>
+    <p class="verdict hand" id="verdict"></p>
+  </div>
+  <div class="items" id="items"></div>
+  <p class="extra" id="extra"></p>
+  <div class="first" id="first"></div>
+  <p class="closing hand" id="closing"></p>
+  <p class="credit">Rules from <i>The Mom Test</i> by Rob Fitzpatrick · momtestbook.com</p>
+</article>
+<script>
+// ===== Fill this object, nothing else =====
+const CARD = {
+  "mode": "notes",
+  "context": "Acme – interview with a freelance designer",
+  "rule": 2,
+  "score": "3/8",
+  "scoreLabel": "signal",
+  "verdict": "Real pain, no commitment yet.",
+  "items": [
+    {
+      "kind": "signal",
+      "label": "Past fact",
+      "line": "Last month a client paid 47 days late. I sent 5 reminders by hand."
+    },
+    {
+      "kind": "noise",
+      "label": "Compliment",
+      "line": "Love the idea, honestly.",
+      "after": "Go back to what they did last time."
+    },
+    {
+      "kind": "noise",
+      "label": "Not a commitment",
+      "line": "Send me a link when it’s ready.",
+      "after": "Ask for a real next step instead."
+    }
+  ],
+  "extra": "Commitment: none. Asking for a link costs nothing.",
+  "firstLabel": "Ask next time",
+  "first": [
+    "What happened after those 5 reminders?",
+    "What did your bookkeeper do about the last late one?",
+    "Could we book 20 minutes with your bookkeeper next week?"
+  ],
+  "closing": "Compliments are free. Calendars aren’t."
+};
+// ===========================================
+{
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const RULES = ["Their life, not your idea", "Past, not future", "Listen more"];
+  $("for").textContent = "For: " + CARD.context;
+  RULES.forEach((r, i) => $("rules").appendChild(el("span", "rule" + (CARD.rule === i + 1 ? " on" : ""), (i + 1) + " " + r)));
+  $("score").textContent = CARD.score;
+  $("scoreLabel").textContent = CARD.scoreLabel;
+  $("verdict").textContent = CARD.verdict;
+  (CARD.items || []).slice(0, 3).forEach(it => {
+    const box = el("div");
+    if (CARD.mode === "notes") {
+      const signal = it.kind === "signal";
+      box.appendChild(el("p", "before " + (signal ? "kept" : "struck"), "“" + it.line + "”"));
+      box.appendChild(el("span", "tag" + (signal ? " signal" : ""), (signal ? "Signal · " : "Noise · ") + it.label));
+    } else {
+      box.appendChild(el("p", "before struck", it.before));
+      box.appendChild(el("span", "tag", "Rule " + it.rule + " · " + it.flag));
+    }
+    if (it.after) box.appendChild(el("p", "after hand", it.after));
+    $("items").appendChild(box);
+  });
+  if (CARD.extra) $("extra").textContent = CARD.extra; else $("extra").remove();
+  $("first").appendChild(el("b", null, CARD.firstLabel));
+  const list = CARD.first || [];
+  if (list.length === 1) $("first").appendChild(el("p", null, "“" + list[0] + "”"));
+  else { const ol = el("ol"); list.forEach(q => ol.appendChild(el("li", null, q))); $("first").appendChild(ol); }
+  $("closing").textContent = CARD.closing;
+}
+</script>
+<script>document.fonts.ready.then(()=>setTimeout(()=>document.documentElement.setAttribute('data-h',Math.ceil(document.documentElement.scrollHeight)),400));</script>
+</body>
+</html>
